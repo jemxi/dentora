@@ -4,6 +4,27 @@ A responsive dental clinic appointment booking app. Patients book, reschedule an
 
 > **Portfolio concept.** "Dentora Dental Clinic", Dr. Alyssa Reyes, the patients and the testimonials are all fictional. Phase 1 runs entirely on mock data in the browser.
 
+- **Live demo:** https://dentora-jet.vercel.app
+- **Source:** https://github.com/jemxi/dentora
+
+## Demo accounts
+
+No sign-up is needed. Open the [login page](https://dentora-jet.vercel.app/login) and use the **Demo login** panel:
+
+- **Continue as Patient** signs in as Maria Clara Santos and opens the patient dashboard, where you can book, reschedule and cancel visits.
+- **Continue as Doctor** signs in as Dr. Alyssa Reyes and opens the doctor workspace, where you can approve requests, manage the calendar, set availability and record visit notes.
+
+You can also sign in with email and password (all accounts use `demo1234`):
+
+| Role    | Account                   | Email                           |
+| ------- | ------------------------- | ------------------------------- |
+| Doctor  | Dr. Alyssa Reyes          | `alyssa.reyes@dentora.example`  |
+| Patient | Maria Clara Santos        | `maria.santos@example.com`      |
+| Patient | Joshua Dela Cruz (braces) | `joshua.delacruz@example.com`   |
+| Patient | Andrea Villanueva         | `andrea.villanueva@example.com` |
+
+Demo data lives in your browser's localStorage, so every visitor gets their own copy and nothing you do affects anyone else. To try both roles, book as the patient, sign out, then approve as the doctor. Use **Reset demo data** in the account menu to restore the sample appointments.
+
 ## Screenshots
 
 > Placeholder. Add images to `docs/screenshots/` and link them here.
@@ -67,16 +88,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. On the login page, use the **Demo login** panel:
-
-| Role    | Account                   | Email                           | Password   |
-| ------- | ------------------------- | ------------------------------- | ---------- |
-| Doctor  | Dr. Alyssa Reyes          | `alyssa.reyes@dentora.example`  | `demo1234` |
-| Patient | Maria Clara Santos        | `maria.santos@example.com`      | `demo1234` |
-| Patient | Joshua Dela Cruz (braces) | `joshua.delacruz@example.com`   | `demo1234` |
-| Patient | Andrea Villanueva         | `andrea.villanueva@example.com` | `demo1234` |
-
-Seed appointments are generated relative to today, so the demo always has upcoming visits, history and a "Needs update" example. Use **Reset demo data** in the account menu to restore the seed.
+Open http://localhost:3000 and sign in with the [demo accounts](#demo-accounts). Seed appointments are generated relative to today, so the demo always has upcoming visits, history and a "Needs update" example.
 
 ### Scripts
 

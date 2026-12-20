@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, type ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { usePathname, useRouter } from "next/navigation"
 import type { Profile, Role } from "@/types"
 import { HOME_BY_ROLE } from "@/lib/auth"
@@ -16,10 +16,16 @@ export function RoleGuard({ role, fallback, children }: RoleGuardProps) {
   const session = useSession()
   const router = useRouter()
   const pathname = usePathname()
+  const wasAuthenticated = useRef(false)
 
   useEffect(() => {
+    if (session.status === "authenticated") wasAuthenticated.current = true
     if (session.status === "unauthenticated") {
-      router.replace(`/login?next=${encodeURIComponent(pathname)}`)
+      router.replace(
+        wasAuthenticated.current
+          ? "/login"
+          : `/login?next=${encodeURIComponent(pathname)}`
+      )
     } else if (session.status === "authenticated" && session.user.role !== role) {
       router.replace(HOME_BY_ROLE[session.user.role])
     }
