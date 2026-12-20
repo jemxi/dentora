@@ -21,7 +21,7 @@ export function ClinicStatusControl() {
   return (
     <section
       aria-labelledby="clinic-status-heading"
-      className="rounded-2xl bg-card p-5 shadow-soft ring-1 ring-brand-navy/6"
+      className="@container rounded-2xl bg-card p-5 shadow-soft ring-1 ring-brand-navy/6"
     >
       <h2 id="clinic-status-heading" className="font-semibold text-brand-navy">
         Clinic status
@@ -60,7 +60,7 @@ function StatusForm({ current }: { current: ClinicStatus }) {
       <div
         role="radiogroup"
         aria-label="Clinic status"
-        className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1"
+        className="grid gap-1 rounded-xl bg-muted p-1 @[18rem]:grid-cols-3"
       >
         {OPTIONS.map((value) => {
           const meta = CLINIC_STATUS_META[value]
@@ -74,7 +74,7 @@ function StatusForm({ current }: { current: ClinicStatus }) {
               disabled={pending}
               onClick={() => update(value, value === "in_clinic" ? "" : note)}
               className={cn(
-                "flex h-11 items-center justify-center gap-2 rounded-lg px-1 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "flex h-10 items-center justify-center gap-2 rounded-lg px-1 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 active && "bg-card text-brand-navy shadow-sm",
                 !active && "hover:text-brand-navy"
               )}
@@ -90,7 +90,7 @@ function StatusForm({ current }: { current: ClinicStatus }) {
         })}
       </div>
       <form
-        className="flex flex-col gap-2 sm:flex-row sm:items-end"
+        className="flex flex-col gap-2 @sm:flex-row @sm:items-end"
         onSubmit={(event) => {
           event.preventDefault()
           update(current.status)
